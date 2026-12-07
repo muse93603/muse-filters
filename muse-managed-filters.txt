@@ -58,3 +58,35 @@ m.idol-blog.com##a[href="https://m.idol-blog.com/talentlist"]:upward(div)
 ! Sub-template article pages: new-posts grid + YARPP related grid
 m.idol-blog.com##.yarpp
 m.idol-blog.com##.row.row-cols-3
+
+! ===== 汎用コメント欄 (generic comment sections, added 2026-12-07) =====
+! WordPress standard comment area / reply form (verified in lab on a WP site)
+###comments
+##.comments-area
+###respond
+##.comment-respond
+! Disqus embed (standard signature; embed container id defined by Disqus)
+###disqus_thread
+! Facebook comments plugin (standard signature)
+##.fb-comments
+
+! ===== ライブドア系 隠蔽 (merged 2026-12-07, formerly a separate list) =====
+! ライブドアブログ：ページャーより下と共通フッターを隠す
+##.plugin-category_archives
+##.plugin-monthly_archives
+##.plugin-blogroll
+##.plugin-twitter_profile
+##.plugin-twitter_follow_button
+##.plugin-article_search
+##.plugin-message_board
+##.plugin-extra
+##aside.section-box:has(> .plugin-extra)
+##.plugin-popular_articles-new
+##.plugin-free_area
+##.blog_ad2
+##.footer-external-links
+##.footer-blog-banner
+##.footer-bottom
+###jp-footer
+###lite_link
+##.comment-v2
