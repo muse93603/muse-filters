@@ -1,0 +1,114 @@
+! Title: japanese改造・改
+! Version: 2026-11-14
+! Based on: japanese改造（本人が 2026-11-13 に共有した版）
+! Note: 元のリストは上書きしていません。このファイルは別ファイルです。
+! Note: 変更点は各行の直前の「2026-11-14」コメントに記録してあります。
+! Note: 引退した行・使わない例外は削除せず、コメントとして残してあります。
+!---------------- BLOCK : WEB SERVICE
+||chamo-chat.com^$third-party
+||chocomaru.com^
+! 2026-11-14時点：要確認枠（当時のアドウェア系・今はほぼ見ない）
+||contents-search-windows.com^
+!||evernote.com^$third-party
+||fc2.com^$~image,~stylesheet,third-party
+!||feedly.com^$third-party
+||gigya.com^
+! 2026-11-14追加（無効のまま常備）：本家の Gigya 例外。大正製薬系の会員サイトを使う日が来たら、先頭の ! を外すだけで有効化できます。
+!@@||gigya.com^$domain=taisho.co.jp|taisho-direct.jp|taisho-beauty.jp|lipovitan-point.com|riup-members.jp
+||instagram.com^$third-party
+||instagram.com/logging_client_events
+||intljs.rmtag.com^
+||livedoor.jp^$~stylesheet,third-party
+||minimini-t.com^$third-party
+||polyfill.io^
+||psne.jp^$third-party
+||realsound.jp^$third-party
+||s-onetag.com^
+||shinobi.jp^$third-party
+!||stripe.com^$third-party
+!||stripe.network^
+||tumblr.com^$third-party
+||weblio.jp^$third-party
+||webparts.newsmart.jp^
+||widget.cx^
+!jquery-migrate
+! 2026-11-14変更：旧行は記録としてコメント化し、下の $script 版だけ有効。スクリプト以外（ページ遷移など）を巻き込まなくなります。
+jquery-migrate$script
+
+||zendesk.com^$third-party
+||intercom.io^$third-party
+||hubspot.com^$third-party
+||channel.io^$third-party
+||push7.jp^$third-party
+! 2026-11-14追加：Crisp（チャット基盤）
+||crisp.chat^$third-party
+! 2026-11-14追加：tawk.to（チャット基盤）
+||tawk.to^$third-party
+! 2026-11-14追加：LiveChat（チャット基盤）
+||livechatinc.com^$third-party
+! 2026-11-14追加：Drift（チャット基盤）
+||driftt.com^$third-party
+! 2026-11-14追加：KARTE（日本のサイトで多いポップアップ／チャット基盤）
+||karte.io^$third-party
+! 2026-11-14追加：OneSignal（プッシュ通知許可ポップアップの配信元）
+||onesignal.com^$third-party
+
+! === 汎用 Cookie/プライバシー同意バナー消去（安全版） ===
+! Cookiebot (多くの欧州・グローバルサイトで使われる同意ツール)
+##div#cookiebanner
+##div#CookiebotSessionPixel
+! 2026-11-14追加：Cookiebot の現行ダイアログ（今の #cookiebanner は旧世代側）
+##div#CybotCookiebotDialog
+
+! CookieConsent / Osano (オープンソースの定番Cookieバナー)
+##div.cc-window.cc-banner
+##div.cc-revoke.cc-bottom
+
+! Quantcast Choice (ニュースサイト等で多い大型同意ポップアップ)
+##div[id^="qc-cmp2-"]
+
+! Didomi (欧州メディアで一般的な同意パネル)
+##div#didomi-host
+
+! TrustArc / Evidon
+##div#trustarc-banner-container
+
+! 2026-11-14追加：OneTrust の現行ダイアログ（個別指定。ドメインごと遮断する本家方式ではなく誤爆しない方式）
+##div#onetrust-consent-sdk
+! 2026-11-14追加：Sourcepoint（ニュースサイトで多い同意基盤）
+##div[id^="sp_message_container_"]
+
+! 背景のスクロールロック解除（汎用補正）
+##body[style*="overflow: hidden"]:style(overflow: auto !important;)
+! 2026-11-14追加：html 側でロックするサイト用（今の body 版だけでは直らない場合の補完）
+##html[style*="overflow: hidden"]:style(overflow: auto !important;)
+
+
+||amazon-adsystem.com^
+||assoc-amazon.com^
+||japanesebeauties.one/stripchatiframe_ja.php?button=y$subdocument
+||chaturbate.sexhd.pics/in/?track=m_japanesebeauties&tour=dTm0&campaign=nMAw9&disable_sound=1&mobileRedirect=auto&embed_video_only=1$subdocument
+
+! === 引退節（削除ではなくここへ移動・2026-11-14） ===
+! サービス自体が終了しているためヒットしようがなく、意図の記録として残すだけです。
+! topsy.com：サービスは 2015 年に終了
+!||topsy.com^
+! liverail.com：サービスは 2016 年に終了
+!||liverail.com^
+
+! === X（Web版）例外節（2026-11-14・本人の確認で有効化） ===
+! 本家 CUSTOM : Twitter 節の5件。本人が Quetta で X の Web 版を使うと確認したため、有効で収録。
+! X 本体で画像・API・カード表示が欠けないようにするための例外です。
+@@||pbs.twimg.com/media/$image
+@@||mobile.x.com^$image
+@@||x.com/account/access$domain=x.com
+@@||x.com/i/api/graphql/$domain=x.com
+@@||x.com/i/cards/$~third-party
+
+! === 救急箱（例外ルールのテンプレ・2026-11-14追加） ===
+! サポートチャットが要るサイトで困ったときの復旧用です。
+! 使い方：困ったサイトのドメインに example.co.jp を書き換え、先頭の ! を外して1行だけ有効化します。
+!@@||zendesk.com^$third-party,domain=example.co.jp
+!@@||intercom.io^$third-party,domain=example.co.jp
+!@@||hubspot.com^$third-party,domain=example.co.jp
+!@@||channel.io^$third-party,domain=example.co.jp
