@@ -1,0 +1,60 @@
+! Title: Muse管理フィルター
+! Muse managed filter list
+! Created for uBlock Origin verification
+! Subscription: https://raw.githubusercontent.com/muse93603/muse-filters/main/muse-managed-filters.txt
+
+! ===== idol-blog.com (m.idol-blog.com) =====
+! Header / menu / search / external link collection
+m.idol-blog.com###header_tab
+m.idol-blog.com##.menu05
+m.idol-blog.com##.paclink
+m.idol-blog.com##h2:has-text(検索)
+m.idol-blog.com##form:has(input#ls)
+! PR recommendation block (injected by ad script)
+m.idol-blog.com##h2:has-text(オススメ)
+m.idol-blog.com##h2:has-text(おすすめサイト)
+m.idol-blog.com##div[id^="bnc_ad_"]
+||link.idol-blog.com/common/js/ad_idolblog_single.js$script,domain=m.idol-blog.com
+||link.idol-blog.com/common/js/ad_idolblog_index_search_kiji2.js$script,domain=m.idol-blog.com
+||link.idol-blog.com/common/js/ad_idol_over.js$script,domain=m.idol-blog.com
+! In-article promos
+m.idol-blog.com##.read-more-box
+m.idol-blog.com##iframe.kanren01k
+m.idol-blog.com##.button-container
+! After the article: pickup post / related posts / comments / recommended videos / tag cloud / footer
+m.idol-blog.com##.pickup-post
+m.idol-blog.com##h2:has-text(新着記事)
+m.idol-blog.com##.relation-post
+m.idol-blog.com##h2:has-text(関連記事)
+m.idol-blog.com###commentform
+m.idol-blog.com###commentform-bottom
+m.idol-blog.com##h2:has-text(コメントを投稿する)
+m.idol-blog.com###rg-comment
+m.idol-blog.com##ol.commentlist
+m.idol-blog.com##a[href*="/allcomments"]:upward(div)
+m.idol-blog.com##.pickupmovie
+m.idol-blog.com###d-side-tagcloud
+m.idol-blog.com##h2:has-text(人気タグ)
+m.idol-blog.com###d_footer
+! --- v2 additions (user request 2026-12-07) ---
+! Top page: section headings (title banner kept, per user 2026-12-07)
+m.idol-blog.com##h2:has-text(最新セール情報)
+m.idol-blog.com##h2:has-text(ピックアップニュース)
+m.idol-blog.com##h2:has-text(新着ニュース)
+! Top page: access rankings + pickup talent
+m.idol-blog.com###popular-posts-daily
+m.idol-blog.com###popular-posts-weekly
+m.idol-blog.com###popular-posts-monthly
+m.idol-blog.com##h2:has-text(アクセスランキング)
+m.idol-blog.com##.pickup-talent
+m.idol-blog.com##h2:has-text(ピックアップタレント)
+! DMM photobook affiliate units inside articles
+m.idol-blog.com##.photobook-outer-box
+m.idol-blog.com##strong:has-text(クーポン利用でさらにお得)
+! --- v3 additions (user request 2026-12-07) ---
+! Top page: category list + talent-list link
+m.idol-blog.com###d-side-category
+m.idol-blog.com##a[href="https://m.idol-blog.com/talentlist"]:upward(div)
+! Sub-template article pages: new-posts grid + YARPP related grid
+m.idol-blog.com##.yarpp
+m.idol-blog.com##.row.row-cols-3
