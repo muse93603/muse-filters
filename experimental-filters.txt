@@ -23,3 +23,6 @@
 ! ===== サイト別 anti-adblock 対策 =====
 ! rabitsokuhou.2chblog.jp: Ad-Shield検知インラインスクリプト除去 (2026-12-12, lab reproduced & verified)
 rabitsokuhou.2chblog.jp##+js(rmnt, script, /loader-check/)
+! 2chblog.jp: Ad-Shieldベイト要素対策 (2026-12-12, lab synthetic-verified)
+2chblog.jp##html > ins[style*="left:-9999px"][style*="top:-9999px"]:style(display: block !important; visibility: visible !important; height: 250px !important;)
+2chblog.jp##+js(nostif, /isConnected.*offsetHeight/)
