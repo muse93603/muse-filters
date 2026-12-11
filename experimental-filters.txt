@@ -22,3 +22,4 @@
 ! ===== サイト別 anti-adblock アラート対策 =====
 ! rabitsokuhou.2chblog.jp: Ad-Shield系ローダー検知アラート対策 (2026-12-12, lab synthetic-verified; real alert not reproduced in lab)
 rabitsokuhou.2chblog.jp##+js(alert-buster)
+rabitsokuhou.2chblog.jp##+js(set-constant, confirm, falseFunc)
