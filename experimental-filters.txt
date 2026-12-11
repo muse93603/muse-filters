@@ -1,0 +1,20 @@
+! Title: Muse実験フィルター
+! Experimental generic annoyance rules, lab-verified 2026-12-11.
+! Trial list: report false positives before promoting to the main list.
+! Subscription: https://raw.githubusercontent.com/muse93603/muse-filters/main/experimental-filters.txt
+
+! ===== アプリ誘導バナー (app install banners) =====
+##.smartbanner
+###smartbanner
+##.smart-app-banner
+##[id^="smartbanner"]
+
+! ===== ニュースレター登録ポップアップ (newsletter popups) =====
+##.newsletter-popup
+##.newsletter-modal
+###newsletter-popup
+
+! ===== 下部固定シェアバー (sticky share bars) =====
+##.sticky-share
+##.social-share-fixed
+###sticky-share
