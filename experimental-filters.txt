@@ -23,3 +23,6 @@
 ! ===== サイト別 anti-adblock 対策 =====
 ! rabitsokuhou.2chblog.jp: Ad-Shield検知インラインスクリプト除去 (2026-12-12, lab reproduced & verified)
 rabitsokuhou.2chblog.jp##+js(rmnt, script, /loader-check/)
+@@||html-load.com^$domain=rabitsokuhou.2chblog.jp
+@@||content-loader.com^$domain=rabitsokuhou.2chblog.jp
+@@||error-report.com^$domain=rabitsokuhou.2chblog.jp
