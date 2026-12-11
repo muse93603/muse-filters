@@ -1,0 +1,56 @@
+! Title: ホワイトリスト・改
+! Version: 2026-11-14
+! Based on: ホワイトリスト（本人が 2026-11-14 に共有した版）
+! Note: 元のホワイトリストは上書きしていません。このファイルは別ファイルです。
+! Note: 方針は「機能を残して最適化」。働いているルールは1つも落としていません。
+! Note: 変更は重複の統合2件と、働いていない行の除外1件だけです（有効19件 → 16件）。
+
+! ==================================================
+! X（旧Twitter）埋め込み許可
+! ==================================================
+! 2026-11-14統合：元の2行（$script,3p の広い版と、domain制限版）は、広い版が制限版を含むため1行に統合。機能は変わりません。
+@@||platform.twitter.com^$script,third-party
+@@||platform.x.com^$script,domain=~x.com
+@@||cdn.syndication.twimg.com^$third-party
+
+! ==================================================
+! Instagram 埋め込みコンテンツ表示許可
+! ==================================================
+! 1. 埋め込み用スクリプト・通信のブロック解除
+@@||instagram.com/embed.js$script,domain=~instagram.com
+! 2026-11-14除外：@@||www.instagram.com/embed.js の行は、上の行の ||instagram.com が www も含むため完全な重複。除いても機能は変わりません。
+@@||platform.instagram.com^$domain=~instagram.com
+
+! 2. 埋め込み用 iframe・画像のブロック解除
+@@||instagram.com/p/$subdocument,domain=~instagram.com
+@@||instagram.com/reel/$subdocument,domain=~instagram.com
+@@||cdninstagram.com^$image,media,domain=~instagram.com
+@@||fbcdn.net^$image,media,domain=~instagram.com
+
+! 3. 汎用的な埋め込み枠の要素非表示ルール（display:none等）を除外
+! 2026-11-14除外：@@||instagram.com/embed.js$elemhide は、elemhide例外がスクリプトのURLでは働かない無効行。実際に効いているのは下の #@# 2行です。
+#@#iframe[src*="instagram.com"]
+#@#.instagram-media
+
+! ==================================================
+! YouTube 埋め込みプレイヤーの許可
+! ==================================================
+@@||www.youtube.com/iframe_api$script,third-party
+@@||www.youtube-nocookie.com/embed/$third-party
+
+! ==================================================
+! LINE / はてなブックマーク ボタン・ウィジェット許可
+! ==================================================
+@@||b.st-hatena.com/js/bookmark_button.js$script,third-party
+@@||social-plugins.line.me/widget/$third-party
+
+! ==================================================
+! 旧世代（機能を残して温存・2026-11-14）
+! ==================================================
+! syndication.twitter.com は旧ドメインで、現行の埋め込みは cdn.syndication.twimg.com が主。
+! 「機能を残す」方針のため削除せず、ここに置いて温存します。
+@@||syndication.twitter.com^$third-party
+
+! X - Annoyance Listの #layers ルールだけ無効化
+twitter.com,x.com#@#div#layers div[data-testid="sheetDialog"]:upward(div[role="group"][tabindex="0"])
+twitter.com,x.com#@##layers>div:last-of-type:has-text(Switch to the app)

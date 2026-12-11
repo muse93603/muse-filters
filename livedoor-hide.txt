@@ -1,0 +1,20 @@
+! Title: ライブドア系 隠蔽
+!ライブドアブログ：ページャーより下と共通フッターを隠す
+##.plugin-category_archives
+##.plugin-monthly_archives
+##.plugin-blogroll
+##.plugin-twitter_profile
+##.plugin-twitter_follow_button
+##.plugin-article_search
+##.plugin-message_board
+##.plugin-extra
+##aside.section-box:has(> .plugin-extra)
+##.plugin-popular_articles-new
+##.plugin-free_area
+##.blog_ad2
+##.footer-external-links
+##.footer-blog-banner
+##.footer-bottom
+###jp-footer
+###lite_link
+##.comment-v2
